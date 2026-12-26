@@ -48,7 +48,20 @@ const enableBoxes = () => {
   }
 };
 
+let scores = { O: 0, X: 0, draws: 0 };
 
+const updateScore = () => {
+  document.querySelector("#score").innerText =
+    `O: ${scores.O} | X: ${scores.X} | Draws: ${scores.draws}`;
+};
+
+const showDraw = () => {
+  scores.draws++;
+  updateScore();
+  msg.innerText = "It's a Draw!";
+  msgContainer.classList.remove("hide");
+  disableBoxes();
+};
 
 
 
@@ -58,6 +71,8 @@ const showWinner = (winner) =>{
   msg.innerText =  `Congratulations, Winner is "${winner}"`;
   msgContainer.classList.remove("hide");
   disableBoxes();
+    scores[winner]++;
+  updateScore();
 };
 
 const checkWinner = ()=> {  
@@ -72,9 +87,13 @@ const checkWinner = ()=> {
             console.log("winner",pos1Val);
            
             showWinner(pos1Val);
+          return;
         }
       }
     }
+      if ([...boxes].every(box => box.innerText !== "")) {
+      showDraw();
+      }
 };
 
 
