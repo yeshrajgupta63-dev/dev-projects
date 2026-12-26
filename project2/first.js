@@ -99,3 +99,30 @@ const checkWinner = ()=> {
 
 newGameBtn.addEventListener("click",resetGame);
 resetBtn.addEventListener("click",resetGame);
+
+let vsComputer = false;
+const modeBtn = document.querySelector("#mode-btn");
+const game = document.querySelector(".game");
+
+modeBtn.addEventListener("click", () => {
+  vsComputer = !vsComputer;
+  modeBtn.innerText = vsComputer ? "Play with Friend" : "Play vs Computer";
+  resetGame();
+});
+
+const computerMove = () => {
+  game.style.pointerEvents = "auto";
+  const gameOver = !msgContainer.classList.contains("hide");
+  if (turn0 || gameOver) return;
+  const empty = [...boxes].filter(box => box.innerText === "");
+  empty[Math.floor(Math.random() * empty.length)].click();
+};
+
+boxes.forEach(box => {
+  box.addEventListener("click", () => {
+    if (vsComputer && !turn0) {
+      game.style.pointerEvents = "none";
+      setTimeout(computerMove, 400);
+    }
+  });
+});
