@@ -115,7 +115,17 @@ const computerMove = () => {
   const gameOver = !msgContainer.classList.contains("hide");
   if (turn0 || gameOver) return;
   const empty = [...boxes].filter(box => box.innerText === "");
-  empty[Math.floor(Math.random() * empty.length)].click();
+    const findSpot = mark => {
+    for (let p of wonPatterns) {
+      const values = p.map(i => boxes[i].innerText);
+      if (values.filter(v => v === mark).length === 2 && values.includes("")) {
+        return boxes[p[values.indexOf("")]];
+      }
+    }
+  };
+
+  const random = empty[Math.floor(Math.random() * empty.length)];
+  (findSpot("X") || findSpot("O") || random).click();
 };
 
 boxes.forEach(box => {
